@@ -155,7 +155,7 @@ The costs of the bill are read as whole units of 10^-18 dollars and summed exact
 
 ### Billed and not joined
 
-The ledger has no count in that unit for that window. A row that covers a day is here when the day starts in the window, with the usage of the whole day.
+The ledger has no count in that unit, or of that request tier, for that window. A row that covers a day is here when the day starts in the window, with the usage of the whole day.
 
 | Usage type | Operation | Amount | Unit | Billed cost |
 |---|---|---|---|---|

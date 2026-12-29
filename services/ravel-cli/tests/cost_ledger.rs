@@ -1723,6 +1723,26 @@ fn a_bill_that_cannot_be_joined_is_refused() {
     );
 }
 
+/// The bound that the help states. The unit tests have a file at a bound, and
+/// a gzip one above it.
+#[test]
+fn a_bill_file_above_256_mib_is_refused() {
+    let dir = tempfile::tempdir().expect("temp dir");
+    for name in ["before.prom", "after.prom", "profile.toml"] {
+        std::fs::copy(fixtures().join(name), dir.path().join(name)).expect("copy an input");
+    }
+    let file = std::fs::File::create(dir.path().join("bill.csv")).expect("create");
+    file.set_len((256 << 20) + 1).expect("a sparse file");
+    let output = ledger(dir.path(), &bill_args("0..0", "0..0"));
+    assert_eq!(output.status.code(), Some(1), "{output:?}");
+    assert!(output.stdout.is_empty());
+    let message = String::from_utf8(output.stderr).expect("UTF-8 message");
+    assert!(
+        message.contains("the file is larger than 256 MiB after decompression"),
+        "{message}"
+    );
+}
+
 /// An attempt that the table of billed operations has no row for is refused
 /// with a bill, and priced without one.
 #[test]

@@ -48,8 +48,9 @@ const ROUNDING: &str = "The costs of the bill are read as whole units of 10^-18 
      summed exactly. Each printed cost of this section is rounded down once, from its exact value, \
      to a whole nanodollar, and a negative one to the next lower.";
 
-const NOT_JOINED: &str = "The ledger has no count in that unit for that window. A row that covers \
-     a day is here when the day starts in the window, with the usage of the whole day.";
+const NOT_JOINED: &str = "The ledger has no count in that unit, or of that request tier, for that \
+     window. A row that covers a day is here when the day starts in the window, with the usage of \
+     the whole day.";
 
 const WINDOW_CHECKED: &str = "Both scrapes were taken in the window.";
 const WINDOW_NOT_CHECKED: &str =
